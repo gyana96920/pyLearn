@@ -1,0 +1,59 @@
+<div *ngIf="loading()">Loading dashboard...</div>
+<div *ngIf="error()">{{ error() }}</div>
+
+<ng-container *ngIf="stats() as data">
+  <section class="hero-card">
+    <div>
+      <p class="section-label">Student Overview</p>
+      <h2>Welcome back, {{ data.studentName }}</h2>
+      <p class="hero-subtext">
+        Track your learning progress, topic completion, and overall performance.
+      </p>
+    </div>
+
+    <div class="hero-progress-box">
+      <span>Course Progress</span>
+      <strong>{{ data.courseProgress }}%</strong>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Lessons Completed</p>
+      <h3>{{ data.lessonsCompleted }}</h3>
+      <span>+{{ data.lessonsCompletedThisWeek }} this week</span>
+    </div>
+
+    <div class="stat-card">
+      <p>Practice Solved</p>
+      <h3>{{ data.practiceSolved }}</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Average Accuracy</p>
+      <h3>{{ data.averageAccuracy }}%</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Current Level</p>
+      <h3>{{ data.currentLevel }}</h3>
+    </div>
+  </section>
+
+  <section class="charts-grid">
+    <div class="chart-card large">
+      <h3>Weekly Learning Progress</h3>
+      <canvas baseChart [data]="lineChartData()" [options]="lineChartOptions" [type]="'line'"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Accuracy Split</h3>
+      <canvas baseChart [data]="doughnutChartData()" [options]="doughnutChartOptions" [type]="'doughnut'"></canvas>
+    </div>
+
+    <div class="chart-card wide">
+      <h3>Topic Completion</h3>
+      <canvas baseChart [data]="barChartData()" [options]="barChartOptions" [type]="'bar'"></canvas>
+    </div>
+  </section>
+</ng-container>

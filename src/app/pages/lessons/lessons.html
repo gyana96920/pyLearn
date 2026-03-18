@@ -1,0 +1,72 @@
+<section class="lessons-header">
+  <div>
+    <p class="section-label">Lessons</p>
+    <h2>Python Notes and Examples</h2>
+    <p class="header-subtext">
+      Browse topics like chapters in a book. Click a topic to view its notes and examples.
+    </p>
+  </div>
+</section>
+
+<section class="search-section">
+  <div class="search-box">
+    <label for="lesson-search">Search topics</label>
+    <input
+      id="lesson-search"
+      type="text"
+      placeholder="Search by topic title, description, or notes"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="updateSearch($event)"
+    />
+  </div>
+</section>
+
+<div class="status-message" *ngIf="loading()">Loading lessons...</div>
+<div class="status-message error" *ngIf="error()">{{ error() }}</div>
+
+<section class="lessons-layout" *ngIf="!loading() && !error()">
+  <aside class="topics-panel">
+    <h3>Topics</h3>
+
+    <div class="topic-list" *ngIf="filteredLessons().length > 0">
+      <button
+        type="button"
+        class="topic-btn"
+        *ngFor="let lesson of filteredLessons()"
+        [class.active]="selectedLesson()?._id === lesson._id"
+        (click)="openLesson(lesson)"
+      >
+        <span class="topic-title">{{ lesson.title }}</span>
+        <span class="topic-desc">{{ lesson.description }}</span>
+      </button>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredLessons().length === 0">
+      No matching topics found.
+    </div>
+  </aside>
+
+  <main class="notes-panel" *ngIf="selectedLesson() as lesson">
+    <div class="notes-card">
+      <p class="notes-label">Topic</p>
+      <h2>{{ lesson.title }}</h2>
+      <p class="lesson-description">{{ lesson.description }}</p>
+
+      <div class="notes-section">
+        <h3>Notes</h3>
+        <div class="notes-content">
+          {{ lesson.content }}
+        </div>
+      </div>
+
+      <div class="notes-section" *ngIf="lesson.examples.length > 0">
+        <h3>Examples</h3>
+
+        <div class="example-box" *ngFor="let example of lesson.examples; let i = index">
+          <p class="example-title">Example {{ i + 1 }}</p>
+          <pre>{{ example }}</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>

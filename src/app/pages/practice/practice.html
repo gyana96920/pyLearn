@@ -1,0 +1,156 @@
+<section class="practice-header">
+  <div>
+    <p class="section-label">Practice Zone</p>
+    <h2>Python Coding Practice</h2>
+    <p class="header-subtext">
+      Select a level, choose a problem, write your Python code, give input if needed,
+      run it, and then submit it. Completing one level unlocks the next.
+    </p>
+  </div>
+
+  <div class="header-actions">
+    <div class="mini-stat">
+      <span>Total Problems</span>
+      <strong>10</strong>
+    </div>
+
+    <button type="button" class="reset-btn" (click)="resetProgress()">
+      Reset Progress
+    </button>
+  </div>
+</section>
+
+<section class="guide-card">
+  <h3>How to use this page</h3>
+  <div class="guide-steps">
+    <div class="guide-step">1. Choose a level from the left panel.</div>
+    <div class="guide-step">2. Select a question from that level.</div>
+    <div class="guide-step">3. Write your Python code in the editor.</div>
+    <div class="guide-step">4. Enter custom input if the question needs input().</div>
+    <div class="guide-step">5. Click Run Code to test it, then Submit Solution.</div>
+  </div>
+</section>
+
+<section class="practice-layout">
+  <aside class="levels-panel">
+    <h3>Levels</h3>
+
+    <button
+      type="button"
+      class="level-btn"
+      *ngFor="let level of levels; let i = index"
+      [class.active]="selectedLevelIndex() === i"
+      [class.locked]="isLevelLocked(i)"
+      (click)="selectLevel(i)"
+    >
+      <div>
+        <span class="level-name">{{ level.name }}</span>
+        <span class="level-topic">{{ level.topic }}</span>
+      </div>
+
+      <div class="level-right">
+        <span class="level-count">{{ levelSolvedCount(level.name) }}/{{ level.count }}</span>
+        <span class="lock-label" *ngIf="isLevelLocked(i)">Locked</span>
+      </div>
+    </button>
+  </aside>
+
+  <main class="practice-main">
+    <section class="questions-panel">
+      <h3>{{ selectedLevel().name }} Problems</h3>
+
+      <div class="question-list">
+        <button
+          type="button"
+          class="question-btn"
+          *ngFor="let question of selectedQuestions()"
+          [class.active]="selectedQuestionId() === question.id"
+          (click)="selectQuestion(question)"
+        >
+          <span>{{ question.title }}</span>
+          <span class="solved-mark" *ngIf="isQuestionSolved(question.id)">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="workspace" *ngIf="selectedQuestion() as question">
+      <div class="problem-card">
+        <p class="problem-meta">{{ question.level }} · {{ question.topic }}</p>
+        <h2>{{ question.title }}</h2>
+        <p class="problem-statement">{{ question.statement }}</p>
+
+        <div class="examples-grid">
+          <div class="example-panel">
+            <h4>Example Input</h4>
+            <pre>{{ question.exampleInput }}</pre>
+          </div>
+
+          <div class="example-panel">
+            <h4>Example Output</h4>
+            <pre>{{ question.exampleOutput }}</pre>
+          </div>
+        </div>
+
+        <div class="hint-box">
+          <strong>Hint:</strong> {{ question.hint }}
+        </div>
+      </div>
+
+      <div class="editor-card">
+        <div class="editor-head">
+          <span>Python Editor</span>
+          <span class="solved-pill" *ngIf="isQuestionSolved(question.id)">Solved</span>
+        </div>
+
+        <textarea
+          class="code-editor"
+          [ngModel]="code()"
+          (ngModelChange)="code.set($event)"
+          spellcheck="false"
+          placeholder="# Write your Python code here..."
+        ></textarea>
+
+        <div class="input-section">
+          <label for="custom-input">Custom Input</label>
+          <textarea
+            id="custom-input"
+            class="input-box"
+            [ngModel]="customInput()"
+            (ngModelChange)="customInput.set($event)"
+            placeholder="Type input here. Use a new line for each input()."
+          ></textarea>
+        </div>
+
+        <div class="editor-actions">
+          <button
+            type="button"
+            class="action-btn secondary"
+            (click)="runCode()"
+            [disabled]="loadingRunner() || running()"
+          >
+            {{ loadingRunner() ? 'Loading Runtime...' : (running() ? 'Running...' : 'Run Code') }}
+          </button>
+
+          <button
+            type="button"
+            class="action-btn primary"
+            (click)="submitSolution()"
+            [disabled]="loadingRunner() || submitting()"
+          >
+            {{ submitting() ? 'Checking...' : 'Submit Solution' }}
+          </button>
+        </div>
+
+        <div class="output-box">
+          <h4>Output</h4>
+          <pre>{{ output() || 'Run your code to see output here.' }}</pre>
+        </div>
+
+        <div class="result-box" *ngIf="runError()">
+          <h4>Result</h4>
+          <pre>{{ runError() }}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>

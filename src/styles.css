@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+/* RESET DEFAULT BROWSER SPACING */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #020617; /* your dark theme */
+  overflow-x: hidden;
+}
+
+/* Ensure Angular root takes full space */
+app-root {
+  display: block;
+  min-height: 100vh;
+  background: #020617;
+}

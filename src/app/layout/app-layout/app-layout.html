@@ -1,0 +1,32 @@
+<div class="app-shell" [class.dark-mode]="darkMode()">
+  <header class="top-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/Logo.png" alt="py.Learn logo" />
+      <div class="brand-text">
+        <p>Python E-Learning Platform</p>
+      </div>
+    </div>
+
+    <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
+      {{ darkMode() ? '☼' : '◐' }}
+    </button>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/lessons" routerLinkActive="active">Lessons</a>
+      <a routerLink="/practice" routerLinkActive="active">Practice</a>
+      <a routerLink="/exam" routerLinkActive="active">Exam</a>
+      <a routerLink="/settings" routerLinkActive="active">Settings</a>
+
+      <div class="spacer"></div>
+
+      <a routerLink="/profile" routerLinkActive="active" class="profile-btn">Profile</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

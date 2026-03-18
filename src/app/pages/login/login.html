@@ -1,0 +1,57 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand-block">
+      <div class="brand-logo">P</div>
+      <div>
+        <h1>PyLearn</h1>
+        <p>Python E-Learning Platform</p>
+      </div>
+    </div>
+
+    <h2>Log In</h2>
+    <p class="auth-subtext">Access your dashboard and continue learning.</p>
+
+    <div class="error-box" *ngIf="error()">{{ error() }}</div>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary full-width" [disabled]="loading()">
+        {{ loading() ? 'Logging in...' : 'Log In' }}
+      </button>
+    </form>
+
+    <button type="button" class="btn btn-outline full-width demo-btn" (click)="demoLogin()">
+      Demo: Go to Dashboard
+    </button>
+
+    <p class="switch-text">
+      Don’t have an account?
+      <a routerLink="/signup">Sign up</a>
+    </p>
+
+    <p class="back-link">
+      <a routerLink="/">Back to Home</a>
+    </p>
+  </div>
+</div>
