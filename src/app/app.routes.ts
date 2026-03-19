@@ -7,8 +7,9 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { Lessons } from './pages/lessons/lessons';
 import { Practice } from './pages/practice/practice';
 import { Exam } from './pages/exam/exam';
-import { Settings } from './pages/settings/settings';
 import { Profile } from './pages/profile/profile';
+import { authGuard } from './auth.guard';
+import { examExitGuard } from './exam-exit.guard';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -18,12 +19,12 @@ export const routes: Routes = [
   {
     path: '',
     component: AppLayout,
+    canActivate: [authGuard],
     children: [
       { path: 'dashboard', component: Dashboard },
       { path: 'lessons', component: Lessons },
       { path: 'practice', component: Practice },
-      { path: 'exam', component: Exam },
-      { path: 'settings', component: Settings },
+      { path: 'exam', component: Exam, canDeactivate: [examExitGuard] },
       { path: 'profile', component: Profile }
     ]
   },

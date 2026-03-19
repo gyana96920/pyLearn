@@ -1,8 +1,15 @@
 <div class="app-shell" [class.dark-mode]="darkMode()">
   <header class="top-header">
-    <div class="brand">
-      <img class="brand-logo-img" src="assets/Logo.png" alt="py.Learn logo" />
+    <div
+      class="brand"
+      (click)="goToDashboard()"
+      [class.brand-disabled]="examInProgress()"
+      role="button"
+      tabindex="0"
+    >
+      <img class="brand-logo-img" src="/logo.png" alt="py.Learn logo" />
       <div class="brand-text">
+        <h1>py.Learn</h1>
         <p>Python E-Learning Platform</p>
       </div>
     </div>
@@ -14,16 +21,51 @@
 
   <aside class="sidebar">
     <nav class="nav-links">
-      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-      <a routerLink="/lessons" routerLinkActive="active">Lessons</a>
-      <a routerLink="/practice" routerLinkActive="active">Practice</a>
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [class.disabled-link]="examInProgress()"
+        [routerLink]="examInProgress() ? null : '/dashboard'"
+      >
+        Dashboard
+      </a>
+
+      <a
+        routerLink="/lessons"
+        routerLinkActive="active"
+        [class.disabled-link]="examInProgress()"
+        [routerLink]="examInProgress() ? null : '/lessons'"
+      >
+        Lessons
+      </a>
+
+      <a
+        routerLink="/practice"
+        routerLinkActive="active"
+        [class.disabled-link]="examInProgress()"
+        [routerLink]="examInProgress() ? null : '/practice'"
+      >
+        Practice
+      </a>
+
       <a routerLink="/exam" routerLinkActive="active">Exam</a>
-      <a routerLink="/settings" routerLinkActive="active">Settings</a>
 
       <div class="spacer"></div>
 
-      <a routerLink="/profile" routerLinkActive="active" class="profile-btn">Profile</a>
+      <a
+        routerLink="/profile"
+        routerLinkActive="active"
+        class="profile-btn"
+        [class.disabled-link]="examInProgress()"
+        [routerLink]="examInProgress() ? null : '/profile'"
+      >
+        Profile
+      </a>
     </nav>
+
+    <p class="exam-lock-note" *ngIf="examInProgress()">
+      Navigation is locked until you submit the exam.
+    </p>
   </aside>
 
   <main class="main-content">

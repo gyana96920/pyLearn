@@ -38,11 +38,13 @@ export class Signup {
     }).subscribe({
       next: () => {
         this.loading.set(false);
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/signup-success']);
       },
-      error: () => {
+      error: (err) => {
         this.loading.set(false);
-        this.error.set('Signup failed. Check backend connection.');
+        this.error.set(
+          err?.error?.message || 'Signup failed. Check backend connection.'
+        );
       }
     });
   }

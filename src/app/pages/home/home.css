@@ -20,32 +20,28 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-.brand-logo {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #22d3ee, #38bdf8);
-  color: #020617;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
+.brand-logo-img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-text h1 {
   margin: 0;
-  font-size: 30px;
-  line-height: 1.1;
+  font-size: 34px;
+  line-height: 1.05;
   color: #e2e8f0;
 }
 
 .brand-text p {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   color: #94a3b8;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .hero-actions {
@@ -204,5 +200,18 @@
 
   .top-actions {
     margin-top: 16px;
+  }
+
+  .brand-logo-img {
+    width: 68px;
+    height: 68px;
+  }
+
+  .brand-text h1 {
+    font-size: 28px;
+  }
+
+  .brand-text p {
+    font-size: 13px;
   }
 }
