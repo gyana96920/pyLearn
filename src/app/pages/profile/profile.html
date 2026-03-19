@@ -1,1 +1,126 @@
-<p>profile works!</p>
+<div class="profile-page">
+  <div class="message success" *ngIf="successMessage()">
+    {{ successMessage() }}
+  </div>
+
+  <div class="message error" *ngIf="errorMessage()">
+    {{ errorMessage() }}
+  </div>
+
+  <div class="loading-box" *ngIf="loading()">Loading profile...</div>
+
+  <ng-container *ngIf="!loading()">
+    <section class="profile-header-card">
+      <div>
+        <p class="section-label">Profile</p>
+        <h2>My Profile</h2>
+        <p class="profile-subtext">
+          Manage your personal details, earned badges, and account access.
+        </p>
+      </div>
+
+      <div class="profile-avatar">
+        {{ user().name ? user().name.charAt(0).toUpperCase() : 'U' }}
+      </div>
+    </section>
+
+    <section class="profile-grid">
+      <div class="profile-card">
+        <h3>Personal Information</h3>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            id="name"
+            type="text"
+            [ngModel]="user().name"
+            (ngModelChange)="user.update(current => ({ ...current, name: $event }))"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Current Email</label>
+          <input type="text" [value]="user().email" readonly />
+        </div>
+
+        <button class="primary-btn" (click)="saveProfile()">Save Profile</button>
+      </div>
+
+      <div class="profile-card">
+        <h3>Update Email</h3>
+
+        <div class="form-group">
+          <label for="newEmail">New Email</label>
+          <input
+            id="newEmail"
+            type="email"
+            [(ngModel)]="newEmail"
+            placeholder="Enter new email"
+          />
+        </div>
+
+        <button class="primary-btn" (click)="updateEmail()">Update Email</button>
+      </div>
+
+      <div class="profile-card">
+        <h3>Change Password</h3>
+
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <input
+            id="currentPassword"
+            type="password"
+            [(ngModel)]="currentPassword"
+            placeholder="Enter current password"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input
+            id="newPassword"
+            type="password"
+            [(ngModel)]="newPassword"
+            placeholder="Enter new password"
+          />
+        </div>
+
+        <button class="primary-btn" (click)="updatePassword()">Change Password</button>
+      </div>
+
+      <div class="profile-card logout-card">
+        <h3>Account</h3>
+        <p>Log out from your account securely.</p>
+        <button class="danger-btn" (click)="logout()">Log Out</button>
+      </div>
+    </section>
+
+    <section class="badges-card">
+      <div class="badges-header">
+        <div>
+          <p class="section-label">Achievements</p>
+          <h3>Earned Badges</h3>
+        </div>
+
+        <span class="badge-count">
+          {{ badges().filter(b => b.unlocked).length }}/{{ badges().length }} Unlocked
+        </span>
+      </div>
+
+      <div class="badges-grid">
+        <div
+          class="badge-item"
+          *ngFor="let badge of badges()"
+          [class.unlocked]="badge.unlocked"
+          [class.locked]="!badge.unlocked"
+        >
+          <div class="badge-icon">
+            {{ badge.unlocked ? '★' : '☆' }}
+          </div>
+          <h4>{{ badge.title }}</h4>
+          <p>{{ badge.description }}</p>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+</div>

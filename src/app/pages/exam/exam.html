@@ -1,1 +1,208 @@
-<p>exam works!</p>
+<div class="exam-page">
+  <ng-container *ngIf="!examStarted() && !examSubmitted()">
+    <section class="exam-intro-card">
+      <div class="exam-intro-top">
+        <div>
+          <p class="section-label">Final Assessment</p>
+          <h2>Python Assessment Test</h2>
+          <p class="exam-subtext">
+            This assessment evaluates your Python knowledge through MCQs and coding questions.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="exam-info-grid">
+        <div class="info-card">
+          <span>Total Questions</span>
+          <strong>{{ questions().length }}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Total Marks</span>
+          <strong>{{ totalMarks() }}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Question Types</span>
+          <strong>MCQ + Coding</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Time Limit</span>
+          <strong>30 min</strong>
+        </div>
+      </div>
+
+      <div class="instructions-card">
+        <h3>Instructions</h3>
+        <ul>
+          <li>Read each question carefully before answering.</li>
+          <li>The timer starts when you click the Start Exam button.</li>
+          <li>You can move between questions using the palette and navigation buttons.</li>
+          <li>Coding questions must be written in the text editor provided.</li>
+          <li>Once you submit the exam, answers cannot be changed.</li>
+          <li>If time runs out, the exam will be submitted automatically.</li>
+        </ul>
+      </div>
+
+      <button class="start-btn" (click)="startExam()">Start Exam</button>
+    </section>
+  </ng-container>
+
+  <ng-container *ngIf="examStarted()">
+    <section class="exam-topbar">
+      <div>
+        <p class="section-label">Exam in Progress</p>
+        <h2>Python Assessment Test</h2>
+      </div>
+
+      <div class="timer-card">
+        <span>Time Left</span>
+        <strong>{{ formattedTime() }}</strong>
+      </div>
+    </section>
+
+    <section class="exam-layout">
+      <aside class="question-palette">
+        <h3>Question Palette</h3>
+
+        <div class="palette-grid">
+          <button
+            *ngFor="let question of questions(); let i = index"
+            class="palette-btn"
+            [class.active]="currentQuestionIndex() === i"
+            [class.answered]="isAnswered(question)"
+            [class.review]="isMarkedForReview(question.id)"
+            (click)="goToQuestion(i)"
+          >
+            {{ i + 1 }}
+          </button>
+        </div>
+
+        <div class="palette-legend">
+          <div><span class="legend-box active-box"></span> Current</div>
+          <div><span class="legend-box answered-box"></span> Answered</div>
+          <div><span class="legend-box review-box"></span> Review</div>
+        </div>
+      </aside>
+
+      <main class="question-panel">
+        <div class="question-header">
+          <div>
+            <p class="question-number">
+              Question {{ currentQuestionIndex() + 1 }} of {{ questions().length }}
+            </p>
+            <h3>{{ currentQuestion().question }}</h3>
+          </div>
+
+          <div class="marks-badge">
+            {{ currentQuestion().marks }} Marks
+          </div>
+        </div>
+
+        <div class="question-body" *ngIf="currentQuestion().type === 'mcq'">
+          <div class="options-list">
+            <label
+              class="option-item"
+              *ngFor="let option of currentQuestion().options"
+            >
+              <input
+                type="radio"
+                [name]="'question-' + currentQuestion().id"
+                [checked]="selectedAnswers()[currentQuestion().id] === option"
+                (change)="selectOption(currentQuestion().id, option)"
+              />
+              <span>{{ option }}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-body" *ngIf="currentQuestion().type === 'code'">
+          <div class="code-editor-wrap">
+            <label class="code-label">Write your answer here</label>
+            <textarea
+              class="code-editor"
+              [ngModel]="codeAnswers()[currentQuestion().id] || ''"
+              (ngModelChange)="updateCodeAnswer(currentQuestion().id, $event)"
+              placeholder="Write your Python code here..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="question-actions">
+          <button class="secondary-btn" (click)="previousQuestion()" [disabled]="currentQuestionIndex() === 0">
+            Previous
+          </button>
+
+          <button class="review-btn" (click)="toggleReview(currentQuestion().id)">
+            {{ isMarkedForReview(currentQuestion().id) ? 'Unmark Review' : 'Mark for Review' }}
+          </button>
+
+          <button
+            class="secondary-btn"
+            (click)="nextQuestion()"
+            [disabled]="currentQuestionIndex() === questions().length - 1"
+          >
+            Save & Next
+          </button>
+
+          <button class="submit-btn" (click)="submitExam()">
+            Submit Exam
+          </button>
+        </div>
+      </main>
+    </section>
+  </ng-container>
+
+  <ng-container *ngIf="examSubmitted() && result() as finalResult">
+    <section class="result-card">
+      <p class="section-label">Exam Submitted</p>
+      <h2>Assessment Result</h2>
+      <p class="exam-subtext">
+        Here is your performance summary for the Python Assessment Test.
+      </p>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <span>Total Questions</span>
+          <strong>{{ finalResult.totalQuestions }}</strong>
+        </div>
+
+        <div class="result-box">
+          <span>Answered</span>
+          <strong>{{ finalResult.answeredQuestions }}</strong>
+        </div>
+
+        <div class="result-box">
+          <span>Correct</span>
+          <strong>{{ finalResult.correctAnswers }}</strong>
+        </div>
+
+        <div class="result-box">
+          <span>Wrong</span>
+          <strong>{{ finalResult.wrongAnswers }}</strong>
+        </div>
+
+        <div class="result-box">
+          <span>Marks Obtained</span>
+          <strong>{{ finalResult.obtainedMarks }}/{{ finalResult.totalMarks }}</strong>
+        </div>
+
+        <div class="result-box">
+          <span>Percentage</span>
+          <strong>{{ finalResult.percentage }}%</strong>
+        </div>
+
+        <div class="result-box full">
+          <span>Status</span>
+          <strong [class.pass]="finalResult.passStatus === 'Pass'" [class.fail]="finalResult.passStatus === 'Fail'">
+            {{ finalResult.passStatus }}
+          </strong>
+        </div>
+      </div>
+
+      <button class="start-btn" (click)="restartExam()">Take Exam Again</button>
+    </section>
+  </ng-container>
+</div>

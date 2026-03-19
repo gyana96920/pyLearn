@@ -50,7 +50,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 76px;
+  height: 96px;
   padding: 0 24px;
   display: flex;
   justify-content: space-between;
@@ -63,41 +63,38 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.brand-logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #020617;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.brand:hover {
+  opacity: 0.9;
+}
+
+.brand-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.brand-logo-img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  display: block;
   flex-shrink: 0;
-  font-weight: 700;
-}
-
-.app-shell.dark-mode .brand-logo {
-  color: #ffffff;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 .brand-text h1 {
   margin: 0;
-  font-size: 24px;
-  line-height: 1.1;
+  font-size: 32px;
+  line-height: 1.05;
+  color: var(--text-main);
 }
 
 .brand-text p {
-  margin: 2px 0 0;
-  font-size: 12px;
+  margin: 4px 0 0;
+  font-size: 15px;
   color: var(--text-soft);
   line-height: 1.2;
 }
@@ -116,10 +113,10 @@
 
 .sidebar {
   position: fixed;
-  top: 76px;
+  top: 96px;
   left: 0;
   width: 240px;
-  height: calc(100vh - 76px);
+  height: calc(100vh - 96px);
   padding: 18px 14px;
   background: var(--sidebar-bg);
   border-right: 1px solid var(--border-soft);
@@ -164,19 +161,52 @@
   color: var(--primary);
 }
 
+.disabled-link {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.exam-lock-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .main-content {
   margin-left: 240px;
-  margin-top: 76px;
+  margin-top: 96px;
   padding: 24px;
-  min-height: calc(100vh - 76px);
+  min-height: calc(100vh - 96px);
 }
 
 @media (max-width: 900px) {
   .sidebar {
     width: 210px;
+    top: 96px;
+    height: calc(100vh - 96px);
   }
 
   .main-content {
     margin-left: 210px;
+    margin-top: 96px;
+  }
+
+  .brand-logo-img {
+    width: 74px;
+    height: 74px;
+  }
+
+  .brand-text h1 {
+    font-size: 26px;
+  }
+
+  .brand-text p {
+    font-size: 13px;
   }
 }

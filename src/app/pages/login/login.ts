@@ -38,14 +38,27 @@ export class Login {
         this.loading.set(false);
         this.router.navigate(['/dashboard']);
       },
-      error: () => {
+      error: (err) => {
         this.loading.set(false);
-        this.error.set('Login failed. Check your credentials or backend connection.');
+        this.error.set(
+          err?.error?.message || 'Login failed. Check your credentials or backend connection.'
+        );
       }
     });
   }
 
   demoLogin() {
+    localStorage.setItem('token', 'demo-token');
+    localStorage.setItem(
+      'user',
+      JSON.stringify({
+        id: 'demo-user',
+        name: 'Demo User',
+        email: 'demo@pylearn.com'
+      })
+    );
+
+    this.error.set('');
     this.router.navigate(['/dashboard']);
   }
 }
