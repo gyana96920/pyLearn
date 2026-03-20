@@ -7,73 +7,123 @@
         <p>Python E-Learning Platform</p>
       </div>
     </div>
-
-    <div class="hero-actions top-actions">
+    <div class="top-actions">
       <a routerLink="/login" class="btn btn-outline">Log In</a>
-      <a routerLink="/signup" class="btn btn-primary">Sign Up</a>
+      <a routerLink="/signup" class="btn btn-primary">Get Started</a>
     </div>
   </header>
 
   <section class="hero-section">
     <div class="hero-left">
-      <p class="eyebrow">Learn Python the smart way</p>
-      <h2>Track learning, practice coding, and grow with real progress insights.</h2>
+      <div class="badge-pill">🐍 Learn Python the smart way</div>
+      <h2>Master Python with <span class="highlight">real progress</span> insights</h2>
       <p class="hero-desc">
-        PyLearn helps students learn Python through structured lessons, practice,
-        evaluation, and progress tracking in one place.
+        PyLearn helps students learn Python through structured lessons, hands-on practice,
+        timed exams, and real-time progress tracking — all in one place.
       </p>
-
       <div class="hero-actions">
-        <a routerLink="/signup" class="btn btn-primary">Get Started</a>
-        <a routerLink="/login" class="btn btn-outline">Log In</a>
+        <a routerLink="/signup" class="btn btn-primary btn-lg">Start Learning Free</a>
+        <a routerLink="/login" class="btn btn-ghost btn-lg">Sign In</a>
+      </div>
+      <div class="social-proof">
+        <div class="proof-item">
+          <strong>500+</strong>
+          <span>Students</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <strong>50+</strong>
+          <span>Lessons</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <strong>100%</strong>
+          <span>Free</span>
+        </div>
       </div>
     </div>
 
     <div class="hero-right">
-      <div class="preview-card main">
-        <span class="mini-label">Student Progress</span>
-        <h3>68%</h3>
-        <p>Track your completion, practice, and performance clearly.</p>
-      </div>
-
-      <div class="preview-grid">
-        <div class="preview-card">
-          <span class="mini-label">Lessons</span>
-          <strong>12 Completed</strong>
+      <div class="dashboard-preview">
+        <div class="preview-header">
+          <div class="preview-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="preview-title">Student Dashboard</span>
         </div>
-
-        <div class="preview-card">
-          <span class="mini-label">Accuracy</span>
-          <strong>78%</strong>
+        <div class="preview-card main">
+          <span class="mini-label">Course Progress</span>
+          <div class="progress-row">
+            <h3>68%</h3>
+            <div class="mini-bar"><div class="mini-fill" style="width:68%"></div></div>
+          </div>
         </div>
-
-        <div class="preview-card">
-          <span class="mini-label">Practice</span>
-          <strong>36 Solved</strong>
-        </div>
-
-        <div class="preview-card">
-          <span class="mini-label">Level</span>
-          <strong>Intermediate</strong>
+        <div class="preview-grid">
+          <div class="preview-card">
+            <span class="mini-label">Lessons</span>
+            <strong>12 Completed</strong>
+          </div>
+          <div class="preview-card">
+            <span class="mini-label">Accuracy</span>
+            <strong>78%</strong>
+          </div>
+          <div class="preview-card">
+            <span class="mini-label">Practice</span>
+            <strong>36 Solved</strong>
+          </div>
+          <div class="preview-card">
+            <span class="mini-label">Level</span>
+            <strong class="level-badge">Intermediate</strong>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="features-section">
-    <div class="feature-card">
-      <h3>Structured Lessons</h3>
-      <p>Study Python step by step with clearly organized topics.</p>
-    </div>
-
-    <div class="feature-card">
-      <h3>Practice &amp; Evaluation</h3>
-      <p>Strengthen concepts through coding exercises and tests.</p>
-    </div>
-
-    <div class="feature-card">
-      <h3>Progress Dashboard</h3>
-      <p>Visualize real learning progress with cards and charts.</p>
+    <div class="section-label">Everything you need to learn Python</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Structured Lessons</h3>
+        <p>Study Python step by step with clearly organized topics — from variables to OOP.</p>
+      </div>
+      <div class="feature-card featured">
+        <div class="feature-icon">💻</div>
+        <h3>Practice & Evaluation</h3>
+        <p>Strengthen concepts through hands-on coding exercises and real-time feedback.</p>
+        <span class="feature-badge">Most Popular</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Progress Dashboard</h3>
+        <p>Visualize your learning journey with detailed charts and performance metrics.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Timed Exams</h3>
+        <p>Test your knowledge with timed exams and get instant results with explanations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Achievements</h3>
+        <p>Earn badges and track milestones as you progress through your Python journey.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure & Private</h3>
+        <p>Your data is protected with JWT authentication and encrypted storage.</p>
+      </div>
     </div>
   </section>
+
+  <section class="cta-section">
+    <h2>Ready to start your Python journey?</h2>
+    <p>Join hundreds of students already learning on PyLearn — completely free.</p>
+    <a routerLink="/signup" class="btn btn-primary btn-lg">Create Free Account</a>
+  </section>
+
+  <footer class="home-footer">
+    <p>© 2025 PyLearn — Python E-Learning Platform</p>
+  </footer>
 </div>

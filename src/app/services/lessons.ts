@@ -2,7 +2,6 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { environment } from '../../environments/environment';
 
 export interface Lesson {
   _id: string;
@@ -32,7 +31,7 @@ interface LessonResponse {
 })
 export class LessonsService {
   private http = inject(HttpClient);
-  private apiUrl = environment.apiUrl;
+  private apiUrl = 'https://pylearn-backend-25wj.onrender.com/api';
 
   getLessons(): Observable<Lesson[]> {
     return this.http.get<LessonsResponse>(`${this.apiUrl}/lessons`).pipe(
