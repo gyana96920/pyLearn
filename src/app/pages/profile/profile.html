@@ -2,13 +2,10 @@
   <div class="message success" *ngIf="successMessage()">
     {{ successMessage() }}
   </div>
-
   <div class="message error" *ngIf="errorMessage()">
     {{ errorMessage() }}
   </div>
-
   <div class="loading-box" *ngIf="loading()">Loading profile...</div>
-
   <ng-container *ngIf="!loading()">
     <section class="profile-header-card">
       <div>
@@ -18,7 +15,6 @@
           Manage your personal details, earned badges, and account access.
         </p>
       </div>
-
       <div class="profile-avatar">
         {{ user().name ? user().name.charAt(0).toUpperCase() : 'U' }}
       </div>
@@ -27,7 +23,6 @@
     <section class="profile-grid">
       <div class="profile-card">
         <h3>Personal Information</h3>
-
         <div class="form-group">
           <label for="name">Full Name</label>
           <input
@@ -37,18 +32,15 @@
             (ngModelChange)="user.update(current => ({ ...current, name: $event }))"
           />
         </div>
-
         <div class="form-group">
           <label>Current Email</label>
           <input type="text" [value]="user().email" readonly />
         </div>
-
         <button class="primary-btn" (click)="saveProfile()">Save Profile</button>
       </div>
 
       <div class="profile-card">
         <h3>Update Email</h3>
-
         <div class="form-group">
           <label for="newEmail">New Email</label>
           <input
@@ -58,33 +50,39 @@
             placeholder="Enter new email"
           />
         </div>
-
         <button class="primary-btn" (click)="updateEmail()">Update Email</button>
       </div>
 
       <div class="profile-card">
         <h3>Change Password</h3>
-
         <div class="form-group">
           <label for="currentPassword">Current Password</label>
-          <input
-            id="currentPassword"
-            type="password"
-            [(ngModel)]="currentPassword"
-            placeholder="Enter current password"
-          />
+          <div class="password-wrapper">
+            <input
+              id="currentPassword"
+              [type]="showCurrentPassword ? 'text' : 'password'"
+              [(ngModel)]="currentPassword"
+              placeholder="Enter current password"
+            />
+            <button type="button" class="eye-btn" (click)="showCurrentPassword = !showCurrentPassword">
+              {{ showCurrentPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
         </div>
-
         <div class="form-group">
           <label for="newPassword">New Password</label>
-          <input
-            id="newPassword"
-            type="password"
-            [(ngModel)]="newPassword"
-            placeholder="Enter new password"
-          />
+          <div class="password-wrapper">
+            <input
+              id="newPassword"
+              [type]="showNewPassword ? 'text' : 'password'"
+              [(ngModel)]="newPassword"
+              placeholder="Enter new password"
+            />
+            <button type="button" class="eye-btn" (click)="showNewPassword = !showNewPassword">
+              {{ showNewPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
         </div>
-
         <button class="primary-btn" (click)="updatePassword()">Change Password</button>
       </div>
 
@@ -101,12 +99,10 @@
           <p class="section-label">Achievements</p>
           <h3>Earned Badges</h3>
         </div>
-
         <span class="badge-count">
           {{ badges().filter(b => b.unlocked).length }}/{{ badges().length }} Unlocked
         </span>
       </div>
-
       <div class="badges-grid">
         <div
           class="badge-item"

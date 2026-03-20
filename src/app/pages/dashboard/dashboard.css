@@ -2,6 +2,14 @@
   display: block;
 }
 
+.loading-state,
+.error-state {
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+  font-size: 16px;
+}
+
 .hero-card {
   background: #1e293b;
   border: 1px solid #27364a;
@@ -60,9 +68,7 @@
   gap: 18px;
 }
 
-.stat-card,
-.progress-card,
-.chart-card {
+.stat-card {
   background: #1e293b;
   border: 1px solid #27364a;
   border-radius: 24px;
@@ -86,32 +92,6 @@
   color: #22d3ee;
 }
 
-.progress-card {
-  margin-top: 24px;
-}
-
-.progress-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  font-weight: 600;
-  color: #e2e8f0;
-}
-
-.progress-track {
-  width: 100%;
-  height: 16px;
-  border-radius: 999px;
-  background: #0f172a;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(135deg, #22d3ee, #38bdf8);
-  border-radius: 999px;
-}
-
 .charts-grid {
   margin-top: 24px;
   display: grid;
@@ -119,8 +99,12 @@
   gap: 20px;
 }
 
-.chart-card.large {
-  min-height: 360px;
+.chart-card {
+  background: #1e293b;
+  border: 1px solid #27364a;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.05);
 }
 
 .chart-card.wide {
@@ -131,19 +115,20 @@
   margin-top: 0;
   margin-bottom: 18px;
   color: #e2e8f0;
+  font-size: 16px;
 }
 
 .chart-box {
   position: relative;
-  height: 280px;
+  height: 240px;
 }
 
 .chart-box.small {
-  height: 260px;
+  height: 220px;
 }
 
 .chart-box.medium {
-  height: 320px;
+  height: 220px;
 }
 
 @media (max-width: 1100px) {

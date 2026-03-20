@@ -7,13 +7,12 @@
       role="button"
       tabindex="0"
     >
-      <img class="brand-logo-img" src="/logo.png" alt="py.Learn logo" />
+      <img class="brand-logo-img" src="Logo.jpeg" alt="py.Learn logo" />
       <div class="brand-text">
         <h1>py.Learn</h1>
         <p>Python E-Learning Platform</p>
       </div>
     </div>
-
     <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
       {{ darkMode() ? '☼' : '◐' }}
     </button>
@@ -21,51 +20,49 @@
 
   <aside class="sidebar">
     <nav class="nav-links">
-      <a
-        routerLink="/dashboard"
-        routerLinkActive="active"
-        [class.disabled-link]="examInProgress()"
-        [routerLink]="examInProgress() ? null : '/dashboard'"
-      >
+
+      <a routerLink="/dashboard"
+         routerLinkActive="active"
+         [class.disabled-link]="examInProgress()"
+         [routerLink]="examInProgress() ? null : '/dashboard'">
         Dashboard
       </a>
 
-      <a
-        routerLink="/lessons"
-        routerLinkActive="active"
-        [class.disabled-link]="examInProgress()"
-        [routerLink]="examInProgress() ? null : '/lessons'"
-      >
+      <a routerLink="/lessons"
+         routerLinkActive="active"
+         [class.disabled-link]="examInProgress()"
+         [routerLink]="examInProgress() ? null : '/lessons'">
         Lessons
       </a>
 
-      <a
-        routerLink="/practice"
-        routerLinkActive="active"
-        [class.disabled-link]="examInProgress()"
-        [routerLink]="examInProgress() ? null : '/practice'"
-      >
+      <a routerLink="/practice"
+         routerLinkActive="active"
+         [class.disabled-link]="examInProgress()"
+         [routerLink]="examInProgress() ? null : '/practice'">
         Practice
       </a>
 
-      <a routerLink="/exam" routerLinkActive="active">Exam</a>
+      <a routerLink="/exam" routerLinkActive="active">
+        Exam
+      </a>
 
       <div class="spacer"></div>
 
-      <a
-        routerLink="/profile"
-        routerLinkActive="active"
-        class="profile-btn"
-        [class.disabled-link]="examInProgress()"
-        [routerLink]="examInProgress() ? null : '/profile'"
-      >
+      <a routerLink="/profile"
+         routerLinkActive="active"
+         class="profile-btn"
+         [class.disabled-link]="examInProgress()"
+         [routerLink]="examInProgress() ? null : '/profile'">
         Profile
       </a>
+
     </nav>
 
-    <p class="exam-lock-note" *ngIf="examInProgress()">
-      Navigation is locked until you submit the exam.
-    </p>
+    @if (examInProgress()) {
+      <p class="exam-lock-note">
+        Navigation is locked until you submit the exam.
+      </p>
+    }
   </aside>
 
   <main class="main-content">

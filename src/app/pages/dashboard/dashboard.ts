@@ -23,9 +23,7 @@ export class Dashboard {
   }
 
   loadDashboardData() {
-    const studentId = '123';
-
-    this.progressService.getDashboardStats(studentId).subscribe({
+    this.progressService.getDashboardStats().subscribe({
       next: (data: StudentStats) => {
         this.stats.set(data);
         this.loading.set(false);
@@ -73,27 +71,51 @@ export class Dashboard {
 
   lineChartOptions: ChartOptions<'line'> = {
     responsive: true,
-    maintainAspectRatio: false
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#94a3b8' } }
+    },
+    scales: {
+      x: {
+        ticks: { color: '#94a3b8' },
+        grid: { color: 'rgba(255,255,255,0.05)' }
+      },
+      y: {
+        ticks: { color: '#94a3b8' },
+        grid: { color: 'rgba(255,255,255,0.05)' },
+        min: 0
+      }
+    }
   };
 
   doughnutChartOptions: ChartOptions<'doughnut'> = {
     responsive: true,
     maintainAspectRatio: false,
     cutout: '68%',
-    animation: {
-      duration: 0
+    plugins: {
+      legend: { labels: { color: '#94a3b8' } }
     }
   };
+
 
   barChartOptions: ChartOptions<'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
     indexAxis: 'y',
+    plugins: {
+      legend: { labels: { color: '#94a3b8' } }
+    },
     scales: {
       x: {
         min: 0,
-        max: 100
+        max: 100,
+        ticks: { color: '#94a3b8' },
+        grid: { color: 'rgba(255,255,255,0.05)' }
+      },
+      y: {
+        ticks: { color: '#94a3b8' },
+        grid: { color: 'rgba(255,255,255,0.05)' }
       }
     }
-  };
-}
+  }
+};

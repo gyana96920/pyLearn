@@ -17,6 +17,7 @@ export class Login {
 
   email = '';
   password = '';
+  showPassword = false;
   loading = signal(false);
   error = signal('');
 
@@ -34,7 +35,7 @@ export class Login {
       email: this.email,
       password: this.password
     }).subscribe({
-      next: () => {
+      next: (response) => {
         this.loading.set(false);
         this.router.navigate(['/dashboard']);
       },
@@ -57,7 +58,6 @@ export class Login {
         email: 'demo@pylearn.com'
       })
     );
-
     this.error.set('');
     this.router.navigate(['/dashboard']);
   }

@@ -7,58 +7,40 @@
         <p>Python E-Learning Platform</p>
       </div>
     </div>
-
     <h2>Create Account</h2>
     <p class="auth-subtext">Join PyLearn and start your Python journey.</p>
-
     <div class="error-box" *ngIf="error()">{{ error() }}</div>
-
     <form (ngSubmit)="onSignup()">
       <div class="form-group">
         <label for="name">Name</label>
-        <input
-          id="name"
-          type="text"
-          [(ngModel)]="name"
-          name="name"
-          placeholder="Enter your name"
-        />
+        <input id="name" type="text" [(ngModel)]="name" name="name" placeholder="Enter your name" />
       </div>
-
       <div class="form-group">
         <label for="signup-email">Email</label>
-        <input
-          id="signup-email"
-          type="email"
-          [(ngModel)]="email"
-          name="email"
-          placeholder="Enter your email"
-        />
+        <input id="signup-email" type="email" [(ngModel)]="email" name="email" placeholder="Enter your email" />
       </div>
-
       <div class="form-group">
         <label for="signup-password">Password</label>
-        <input
-          id="signup-password"
-          type="password"
-          [(ngModel)]="password"
-          name="password"
-          placeholder="Create a password"
-        />
+        <div class="password-wrapper">
+          <input
+            id="signup-password"
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Create a password"
+          />
+          <button type="button" class="eye-btn" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
       </div>
-
       <button type="submit" class="btn btn-primary full-width" [disabled]="loading()">
         {{ loading() ? 'Creating account...' : 'Sign Up' }}
       </button>
     </form>
-
     <p class="switch-text">
-      Already have an account?
-      <a routerLink="/login">Log in</a>
+      Already have an account? <a routerLink="/login">Log in</a>
     </p>
-
-    <p class="back-link">
-      <a routerLink="/">Back to Home</a>
-    </p>
+    <p class="back-link"><a routerLink="/">Back to Home</a></p>
   </div>
 </div>

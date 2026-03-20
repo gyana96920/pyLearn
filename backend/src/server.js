@@ -1,6 +1,8 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
+const compression = require('compression');
 
 const connectDB = require('./config/database');
 const errorHandler = require('./middleware/errorHandler');
@@ -9,14 +11,18 @@ const errorHandler = require('./middleware/errorHandler');
 const authRoutes = require('./routes/authRoutes');
 const courseRoutes = require('./routes/courseRoutes');
 const progressRoutes = require('./routes/progressRoutes');
-//const lessonRoutes = require('./routes/lessonRoutes');
-//const practiceRoutes = require('./routes/practiceRoutes');
+const lessonRoutes = require('./routes/lessonRoutes');
+const practiceRoutes = require('./routes/practiceRoutes');
 
 // Initialize Express app
 const app = express();
 
 // Connect to Database
 connectDB();
+
+// Security & performance middleware
+app.use(helmet());
+app.use(compression());
 
 // Basic Middleware
 app.use(express.json());
@@ -49,8 +55,8 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/progress', progressRoutes);
-//app.use('/api/lessons', lessonRoutes);
-//app.use('/api/practice', practiceRoutes);
+app.use('/api/lessons', lessonRoutes);
+app.use('/api/practice', practiceRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {

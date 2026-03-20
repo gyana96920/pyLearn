@@ -18,6 +18,7 @@ export class Signup {
   name = '';
   email = '';
   password = '';
+  showPassword = false;
   loading = signal(false);
   error = signal('');
 

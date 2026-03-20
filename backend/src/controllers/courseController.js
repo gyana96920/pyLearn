@@ -1,4 +1,4 @@
-const Course = require('../models/User');
+const Course = require('../models/Course');
 const User = require('../models/User');
 
 // Get all courses
@@ -163,6 +163,9 @@ const enrollCourse = async (req, res) => {
 
     user.enrolledCourses.push(courseId);
     await user.save();
+
+    // Keep the course enrollment counter in sync
+    await Course.findByIdAndUpdate(courseId, { $inc: { enrolledStudents: 1 } });
 
     res.status(200).json({
       success: true,

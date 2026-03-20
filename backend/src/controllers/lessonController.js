@@ -1,6 +1,26 @@
 const Lesson = require('../models/Lesson');
 const Course = require('../models/Course');
 
+const getAllLessons = async (req, res) => {
+  try {
+    const lessons = await Lesson.find({ isPublished: true })
+      .populate('courseId', 'title level')
+      .sort({ order: 1 });
+
+    res.status(200).json({
+      success: true,
+      count: lessons.length,
+      data: { lessons }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching lessons',
+      error: error.message
+    });
+  }
+};
+
 const getLessonsByCourse = async (req, res) => {
   try {
     const { courseId } = req.params;
@@ -131,6 +151,7 @@ const deleteLesson = async (req, res) => {
 };
 
 module.exports = {
+  getAllLessons,
   getLessonsByCourse,
   getLessonById,
   createLesson,

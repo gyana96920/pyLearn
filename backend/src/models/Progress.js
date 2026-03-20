@@ -57,4 +57,39 @@ progressSchema.pre('save', function (next) {
   next();
 });
 
+// ✅ ADDED: Static method to get user statistics
+progressSchema.statics.getUserStats = async function(userId) {
+  const allProgress = await this.find({ userId });
+  
+  const totalLessons = allProgress.length;
+  const completedLessons = allProgress.filter(p => p.status === 'completed').length;
+  const inProgressLessons = allProgress.filter(p => p.status === 'in_progress').length;
+  const totalTimeSpent = allProgress.reduce((sum, p) => sum + (p.timeSpent || 0), 0);
+  const avgCompletionPercentage = totalLessons > 0 
+    ? Math.round(allProgress.reduce((sum, p) => sum + p.completionPercentage, 0) / totalLessons)
+    : 0;
+
+  return {
+    totalLessons,
+    completedLessons,
+    inProgressLessons,
+    totalTimeSpent,
+    avgCompletionPercentage
+  };
+};
+
+// ✅ ADDED: Static method to calculate course progress
+progressSchema.statics.calculateCourseProgress = async function(userId, courseId) {
+  const courseProgressRecords = await this.find({ userId, courseId });
+  
+  if (courseProgressRecords.length === 0) {
+    return 0;
+  }
+  
+  const completedCount = courseProgressRecords.filter(p => p.status === 'completed').length;
+  const totalCount = courseProgressRecords.length;
+  
+  return Math.round((completedCount / totalCount) * 100);
+};
+
 module.exports = mongoose.model('Progress', progressSchema);

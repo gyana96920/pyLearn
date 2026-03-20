@@ -10,6 +10,7 @@ import { Exam } from './pages/exam/exam';
 import { Profile } from './pages/profile/profile';
 import { authGuard } from './auth.guard';
 import { examExitGuard } from './exam-exit.guard';
+import { SignupSuccess } from './pages/signup-success/signup-success';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -25,7 +26,8 @@ export const routes: Routes = [
       { path: 'lessons', component: Lessons },
       { path: 'practice', component: Practice },
       { path: 'exam', component: Exam, canDeactivate: [examExitGuard] },
-      { path: 'profile', component: Profile }
+      { path: 'profile', component: Profile },
+      { path: 'signup-success', component: SignupSuccess },
     ]
   },
 

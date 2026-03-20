@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface LoginPayload {
   email: string;
@@ -14,11 +15,11 @@ export interface SignupPayload {
 }
 
 export interface AuthResponse {
-  token: string;
-  user: {
-    id: string;
-    name: string;
-    email: string;
+  success: boolean;
+  message?: string;
+  data: {
+    user: any;
+    token: string;
   };
 }
 
@@ -27,22 +28,27 @@ export interface AuthResponse {
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:5000/api/auth';
+  private apiUrl = environment.apiUrl;
 
   login(payload: LoginPayload): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/login`, payload).pipe(
-      tap((response) => {
-        localStorage.setItem('token', response.token);
-        localStorage.setItem('user', JSON.stringify(response.user));
+    return this.http.post<AuthResponse>(`${this.apiUrl}/auth/login`, payload).pipe(
+      tap(response => {
+        if (response.success && response.data.token) {
+          localStorage.setItem('token', response.data.token);
+          localStorage.setItem('user', JSON.stringify(response.data.user));
+          console.log('✅ Token stored:', response.data.token.substring(0, 20) + '...');
+        }
       })
     );
   }
 
   signup(payload: SignupPayload): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/signup`, payload).pipe(
-      tap((response) => {
-        localStorage.setItem('token', response.token);
-        localStorage.setItem('user', JSON.stringify(response.user));
+    return this.http.post<AuthResponse>(`${this.apiUrl}/auth/register`, payload).pipe(
+      tap(response => {
+        if (response.success && response.data.token) {
+          localStorage.setItem('token', response.data.token);
+          localStorage.setItem('user', JSON.stringify(response.data.user));
+        }
       })
     );
   }
@@ -52,15 +58,15 @@ export class AuthService {
     localStorage.removeItem('user');
   }
 
-  isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
-  }
-
   getToken(): string | null {
     return localStorage.getItem('token');
   }
 
-  getUser() {
+  isLoggedIn(): boolean {
+    return !!this.getToken();
+  }
+
+  getUser(): any {
     const user = localStorage.getItem('user');
     return user ? JSON.parse(user) : null;
   }

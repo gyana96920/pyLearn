@@ -59,7 +59,7 @@
         </div>
       </div>
 
-      <div class="notes-section" *ngIf="lesson.examples.length > 0">
+      <div class="notes-section" *ngIf="lesson.examples && lesson.examples.length > 0">
         <h3>Examples</h3>
 
         <div class="example-box" *ngFor="let example of lesson.examples; let i = index">

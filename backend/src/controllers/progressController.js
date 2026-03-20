@@ -1,6 +1,7 @@
 const Progress = require('../models/Progress');
 const Lesson = require('../models/Lesson');
 const Course = require('../models/Course');
+const PracticeSubmission = require('../models/PracticeSubmission');
 
 /**
  * @desc    Get user's progress for all courses
@@ -142,45 +143,123 @@ const getUserStats = async (req, res) => {
   try {
     const userId = req.user._id;
 
-    // Get overall stats
-    const stats = await Progress.getUserStats(userId);
+    console.log('Getting stats for user:', userId);
+
+    // Get all progress records for user
+    const allProgress = await Progress.find({ userId });
+
+    console.log('Found progress records:', allProgress.length);
+
+    // Calculate basic stats
+    const totalLessons = allProgress.length;
+    const completedLessons = allProgress.filter(p => p.status === 'completed').length;
+    const inProgressLessons = allProgress.filter(p => p.status === 'in_progress').length;
+    const totalTimeSpent = allProgress.reduce((sum, p) => sum + (p.timeSpent || 0), 0);
+    const avgCompletionPercentage = totalLessons > 0
+      ? Math.round(allProgress.reduce((sum, p) => sum + p.completionPercentage, 0) / totalLessons)
+      : 0;
 
     // Get enrolled courses
-    const enrolledCourses = await Course.find({
-      _id: { $in: req.user.enrolledCourses }
-    }).select('title');
+    const enrolledCourses = req.user.enrolledCourses || [];
+      const practiceSolved = await PracticeSubmission.countDocuments({
+        userId,
+        status: 'passed'
+      });
+
+    console.log('Enrolled courses:', enrolledCourses.length);
 
     // Calculate progress for each enrolled course
-    const courseProgressPromises = req.user.enrolledCourses.map(async (courseId) => {
-      const progress = await Progress.calculateCourseProgress(userId, courseId);
+    const courseProgress = [];
+    for (const courseId of enrolledCourses) {
+      const courseProgressRecords = await Progress.find({ userId, courseId });
       const course = await Course.findById(courseId).select('title');
-      return {
-        courseId,
-        courseName: course?.title || 'Unknown',
-        progress
-      };
-    });
 
-    const courseProgress = await Promise.all(courseProgressPromises);
+      if (course) {
+        const courseLessons = await Lesson.countDocuments({ courseId });
+        const completed = courseProgressRecords.filter(p => p.status === 'completed').length;
+        const progress = courseLessons > 0 ? Math.round((completed / courseLessons) * 100) : 0;
+
+        courseProgress.push({
+          courseId,
+          courseName: course.title,
+          progress
+        });
+      }
+    }
+
+    // Mock weekly progress data (you can calculate real data later)
+    const weeklyProgress = [
+      { week: 'Mon', hours: 2 },
+      { week: 'Tue', hours: 3 },
+      { week: 'Wed', hours: 1.5 },
+      { week: 'Thu', hours: 4 },
+      { week: 'Fri', hours: 2.5 },
+      { week: 'Sat', hours: 3 },
+      { week: 'Sun', hours: 1 }
+    ];
+
+    // Mock topic completion (you can calculate real data later)
+    const topics = [
+      { name: 'Variables & Data Types', completion: 100 },
+      { name: 'Functions', completion: 85 },
+      { name: 'Loops & Conditionals', completion: 75 },
+      { name: 'Object-Oriented Programming', completion: 40 },
+      { name: 'File Handling', completion: 20 }
+    ];
+
+    // Calculate accuracy
+    const correctAnswers = 34; // You can track this from practice submissions
+    const incorrectAnswers = 6;
+    const averageAccuracy = Math.round((correctAnswers / (correctAnswers + incorrectAnswers)) * 100);
+
+   const responseData = {
+    studentName: req.user.name,
+    courseProgress: courseProgress.length > 0 ? courseProgress[0].progress : 0,
+    lessonsCompleted: completedLessons,
+    lessonsCompletedThisWeek: allProgress.filter(p => {
+      const oneWeekAgo = new Date();
+      oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+      return p.status === 'completed' && p.completedAt && p.completedAt >= oneWeekAgo;
+    }).length,
+    practiceSolved: practiceSolved,
+    averageAccuracy: totalLessons > 0 ? averageAccuracy : 0,
+    currentLevel: req.user.currentLevel || 'Beginner',
+    nextLevel: req.user.currentLevel === 'Beginner' ? 'Intermediate' : 'Advanced',
+    correctAnswers: totalLessons > 0 ? correctAnswers : 0,
+    incorrectAnswers: totalLessons > 0 ? incorrectAnswers : 0,
+    weeklyProgress: [
+      { week: 'Mon', hours: 0 },
+      { week: 'Tue', hours: 0 },
+      { week: 'Wed', hours: 0 },
+      { week: 'Thu', hours: 0 },
+      { week: 'Fri', hours: 0 },
+      { week: 'Sat', hours: 0 },
+      { week: 'Sun', hours: 0 }
+    ],
+    topics: [
+      { name: 'Variables & Data Types', completion: 0 },
+      { name: 'Functions', completion: 0 },
+      { name: 'Loops & Conditionals', completion: 0 },
+      { name: 'Object-Oriented Programming', completion: 0 },
+      { name: 'File Handling', completion: 0 }
+    ]
+  };
+
+    console.log('Stats calculated successfully:', responseData);
 
     res.status(200).json({
       success: true,
-      data: {
-        stats,
-        courseProgress,
-        totalCoursesEnrolled: enrolledCourses.length
-      }
+      data: responseData
     });
   } catch (error) {
+    console.error('Error in getUserStats:', error);
     res.status(500).json({
       success: false,
       message: 'Error fetching statistics',
       error: error.message
     });
   }
-};
-
-module.exports = {
+}; module.exports = {
   getUserProgress,
   getCourseProgress,
   updateProgress,

@@ -39,6 +39,8 @@ export class Profile {
   newEmail = '';
   currentPassword = '';
   newPassword = '';
+  showCurrentPassword = false;
+  showNewPassword = false;
 
   constructor() {
     this.loadProfile();
